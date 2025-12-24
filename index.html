@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shubhi 🌷</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fdeff9,#ecf0ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.96);
+    width:92%;
+    max-width:420px;
+    padding:35px 25px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    animation:fade 0.7s ease;
+    z-index:2;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:24px;
+    color:#b03a6f;
+    margin-bottom:14px;
+}
+
+p{
+    font-size:15.5px;
+    color:#555;
+    line-height:1.7;
+}
+
+.letter{
+    font-family:'Dancing Script',cursive;
+    font-size:18.5px;
+    color:#6b3a4b;
+}
+
+.date{
+    margin-top:10px;
+    font-size:13px;
+    color:#888;
+    font-style:italic;
+}
+
+button{
+    margin-top:26px;
+    padding:11px 30px;
+    border:none;
+    border-radius:25px;
+    background:#b03a6f;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* Petals */
+.petal{
+    position:fixed;
+    top:-10px;
+    font-size:18px;
+    animation:fall linear infinite;
+    opacity:0.7;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_38c8e98f5b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card" onclick="playMusic()">
+    <h1 id="title">Hey Shubhi 🌷</h1>
+    <p id="text">I made this just for you.</p>
+    <div id="date" class="date"></div>
+    <button id="btn" onclick="nextPage(event)">Next</button>
+</div>
+
+<script>
+/* Pages */
+const pages=[
+{title:"Hey Shubhi 🌷",text:"I made this just for you."},
+{title:"6th January 🎈",text:"Today is not just your birthday, it’s a date that means a lot to me.",date:"6 January"},
+{title:"Happy Birthday 🎂",text:"Your smile, your kindness, and the way you are make today special."},
+{title:"Something I Mean ✨",text:"I’m really grateful to have you in my life. You make things better just by being you."},
+{
+title:"A Letter for You 💌",
+text:`Once again, happy birthday, Shubhi.
+I still remember that you confessed to me on this very date — 6th January — which makes today even more special. It’s our anniversary too.
+I know you were the one who confessed first, and that moment means a lot to me.
+I just want you to know that my feelings are real, and I promise to love you and care for you till the end of my life.
+
+— Aditya`,
+letter:true,
+date:"6 January — Birthday & Anniversary"
+}
+];
+
+let index=0;
+
+/* Navigation */
+function nextPage(e){
+    e.stopPropagation();
+    index++;
+    if(index<pages.length){
+        const c=document.getElementById("card");
+        c.style.animation="none";void c.offsetWidth;
+        c.style.animation="fade 0.7s ease";
+
+        title.innerText=pages[index].title;
+        text.innerText=pages[index].text;
+        date.innerText=pages[index].date||"";
+
+        pages[index].letter
+        ? text.classList.add("letter")
+        : text.classList.remove("letter");
+    }else btn.style.display="none";
+}
+
+/* Music */
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* Petals */
+for(let i=0;i<15;i++){
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerText="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
